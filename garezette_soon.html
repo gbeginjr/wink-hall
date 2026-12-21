@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Garezette: Business Edition</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0705}
+  body{display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",Caladea,"Liberation Serif",serif;color:#1b1712}
+  .sheet{position:relative;width:100%;height:100%;max-width:776px;box-sizing:border-box;padding:6% 5.5%;
+    background:
+      radial-gradient(120% 80% at 50% 40%,rgba(255,255,255,.35),rgba(0,0,0,0) 60%),
+      linear-gradient(90deg,rgba(0,0,0,.05) 0,rgba(0,0,0,0) 3%,rgba(0,0,0,0) 49.6%,rgba(0,0,0,.07) 50%,rgba(0,0,0,0) 50.4%,rgba(0,0,0,0) 97%,rgba(0,0,0,.06) 100%),
+      linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 49.7%,rgba(0,0,0,.05) 50%,rgba(0,0,0,0) 50.3%),
+      #e9e3d5;
+    display:flex;flex-direction:column;overflow:hidden}
+  .sheet::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .top{display:flex;justify-content:space-between;gap:12px;font-size:clamp(10px,2.1vw,16px);letter-spacing:.14em;font-weight:700;text-transform:uppercase}
+  .top span{border:1.5px solid #1b1712;padding:.35em .7em}
+  .rule{border-top:1.5px solid #1b1712;margin:2.2% 0}
+  .rule.dbl{border-top:4px double #1b1712}
+  .the{text-align:center;font-style:italic;font-weight:700;font-size:clamp(16px,3.6vw,28px);margin-top:1%}
+  .mast{text-align:center;font-weight:700;font-size:clamp(52px,13.5vw,104px);line-height:1;letter-spacing:-.02em}
+  .mast b{color:#8a1f17}
+  .sub{text-align:center;font-style:italic;font-size:clamp(12px,2.6vw,20px);color:#4a4239;margin-top:1.2%}
+  .dateline{display:flex;justify-content:space-between;font-size:clamp(10px,2vw,15px);letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+  .kick{color:#24406b;font-style:italic;font-weight:700;font-size:clamp(14px,3vw,22px);margin-top:4%}
+  .redbar{border-top:5px solid #8a1f17;margin:1.5% 0 3%}
+  h1{font-size:clamp(40px,10.5vw,82px);line-height:1.02;margin:0 0 3%;letter-spacing:-.01em}
+  .dek{font-style:italic;font-size:clamp(16px,3.5vw,27px);line-height:1.4;color:#3b342c;margin:0}
+  figure{flex:1;min-height:0;margin:4% 0 3%;display:flex;flex-direction:column}
+  figure img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 45%;border-top:4px solid #24406b;filter:contrast(1.05) saturate(.9)}
+  figcaption{font-size:clamp(11px,2.2vw,16px);font-style:italic;color:#4a4239;margin-top:1.2%}
+  .box{margin-top:auto;border:1.5px solid #1b1712;padding:4% 5%;text-align:center}
+  .box .k{font-size:clamp(11px,2.2vw,16px);letter-spacing:.2em;font-weight:700;text-transform:uppercase}
+  .box .v{font-size:clamp(20px,4.6vw,36px);font-weight:700;margin-top:2%}
+  .signup{margin-top:3%;padding:3.2% 4%;font:700 clamp(13px,2.6vw,19px) Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#f1ead9;background:#1b1712;border:0;border-radius:3px;cursor:pointer}
+  .signup:hover{background:#8a1f17}
+  .foot{display:flex;justify-content:space-between;margin-top:3%;font-size:clamp(10px,2vw,15px);letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#4a4239}
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="top"><span>Business Edition</span><span>Westbrook, Maine</span></div>
+    <div class="rule"></div>
+    <div class="the">The</div>
+    <div class="mast"><b>Gar</b>ezette</div>
+    <div class="sub">Produced by WiNK Industries</div>
+    <div class="rule dbl"></div>
+    <div class="dateline"><span>Coming soon</span><span>Daily paper</span></div>
+    <div class="rule"></div>
+    <div class="kick">For local businesses</div>
+    <div class="redbar"></div>
+    <h1>A Front Page for Your Business</h1>
+    <p class="dek">Your specials, news and hours, set as a daily paper your customers flip through on their phones.</p>
+    <figure><img src="stage_plate.jpg" alt="The WiNK Industries stage under spotlights"><figcaption>The WiNK stage, where every ad opens and closes.</figcaption></figure>
+    <div class="box">
+      <div class="k">The business edition is on the press</div>
+      <div class="v">Want one for your shop? Ask in the Studio.</div>
+    </div>
+    <button class="signup" type="button" id="signup">Get the Garezette: sign up free</button>
+    <div class="foot"><span>The Garezette</span><span>WiNK Industries</span></div>
+  </main>
+<script src="press-signup.js"></script>
+<script>document.getElementById("signup").addEventListener("click",function(){WinkSignup.open({source:"hall-coming-soon"})});</script>
+</body>
+</html>
