@@ -8,7 +8,7 @@
    Until ENDPOINT is set, sign-ups are kept on the reader's device and sent once it is. */
 (function () {
   'use strict';
-  var ENDPOINT = ''; // paste the Apps Script web app URL here (ends in /exec)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby4K1PgLNWB60a8Tx--uJdw9LyA12T15_HunDr-9YpNww-XiLtEfh36jNeeQ5Rytrem/exec'; // Apps Script web app
   var FREE_PAGES = 5;
   var KEY = 'winkPress.subscriber', QKEY = 'winkPress.queue';
 
