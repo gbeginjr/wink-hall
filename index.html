@@ -93,6 +93,7 @@ form{display:flex;flex-direction:column;gap:10px}
 label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;gap:5px}
 input,select,textarea{font:inherit;font-size:15px;color:var(--cream);background:rgba(241,234,217,.06);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;letter-spacing:normal;text-transform:none}
 textarea{min-height:76px;resize:vertical}
+fieldset.checks{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:8px}fieldset.checks legend{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 4px}fieldset.checks label{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:normal;font-size:14px;color:var(--cream)}fieldset.checks input{width:auto;accent-color:#e0a45c}p.fine{font-size:12.5px;color:var(--mute);line-height:1.5}
 select option{background:#1a120d}
 .out{font-size:13.5px;white-space:pre-wrap;background:rgba(241,234,217,.06);border:1px dashed var(--line);border-radius:8px;padding:12px;user-select:all;line-height:1.5}
 .copy-ok{font-size:13px;color:var(--amber)}
@@ -192,9 +193,10 @@ var ROOMS={
  newsroom:{name:'The Newsroom',tag:'The Garezette',wall:'R',z:4,hue:0xf1d9a0},
  shop:{name:'The Shop',tag:'Merch, coming soon',wall:'R',z:-3,hue:0xd39a73},
  green:{name:'Green Room',tag:'About',wall:'R',z:-10,hue:0xffd9a8},
- sky:{name:'Constellation Room',tag:'Tumbledown, tonight',wall:'R',z:-14.2,hue:0x9ec4ff}
+ sky:{name:'Constellation Room',tag:'Tumbledown, tonight',wall:'R',z:-14.2,hue:0x9ec4ff},
+ business:{name:'Business Room',tag:'Plans and help',wall:'L',z:-14.2,hue:0xe8b46a}
 };
-var ORDER=['screening','studio','newsroom','helpline','shop','green','sky'];
+var ORDER=['screening','studio','business','newsroom','helpline','shop','green','sky'];
 /* door name tags: set a key to an image path (e.g. 'tags/green.jpg') once Gary's character art is in the folder */
 var TAGS={};
 /* gallery wall: flip to true once wall/webb_lake.jpg is in the folder */
@@ -217,6 +219,28 @@ var COPY={
   '<label for="q_what">What you need<select id="q_what"><option>A free promo video</option><option>A paid promo video</option><option>Facebook live</option><option>The Garezette for my business</option><option>Something else</option></select></label>'+
   '<label for="q_note">Anything else<textarea id="q_note"></textarea></label>'+
   '<button class="cta" type="submit">Write my request</button></form><div id="qout" hidden></div>'},
+ business:{kick:'Plans and help',title:'Business Room',html:
+  '<p>Tell WiNK where you are and what you need. Maybe you have a new idea, maybe you are starting a business, maybe you already run one and need a lot of help, or maybe you are not sure what you need yet. All of that is fine.</p>'+
+  '<form id="bform"><label for="b_name">Your name<input id="b_name" autocomplete="name" required maxlength="80"></label>'+
+  '<label for="b_contact">Your email or phone<input id="b_contact" autocomplete="email" required maxlength="120"></label>'+
+  '<input id="b_web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">'+
+  '<label for="b_biz">Business name and town<input id="b_biz" maxlength="120" placeholder="Or just the idea for now"></label>'+
+  '<label for="b_stage">Where you are<select id="b_stage"><option>I have an idea</option><option>I am starting a brand new business</option><option>I run a business and need help</option><option>I am not sure what I need</option></select></label>'+
+  '<label for="b_about">Spell it out: what is the business or the idea?<textarea id="b_about" required maxlength="1500"></textarea></label>'+
+  '<fieldset class="checks"><legend>What you want help with</legend>'+
+  '<label><input type="checkbox" name="b_help" value="Turn my idea into an action plan"> Turn my idea into an action plan</label>'+
+  '<label><input type="checkbox" name="b_help" value="Short and long term goals"> Short and long term goals</label>'+
+  '<label><input type="checkbox" name="b_help" value="Marketing plan"> Marketing plan</label>'+
+  '<label><input type="checkbox" name="b_help" value="Advertising plan"> Advertising plan</label>'+
+  '<label><input type="checkbox" name="b_help" value="Sales plan"> Sales plan</label>'+
+  '<label><input type="checkbox" name="b_help" value="Business model"> Business model</label>'+
+  '<label><input type="checkbox" name="b_help" value="Not sure yet"> Not sure yet</label>'+
+  '</fieldset>'+
+  '<label for="b_exp">Your experience (in business or in this line of work)<textarea id="b_exp" maxlength="600"></textarea></label>'+
+  '<label for="b_age">Your age<select id="b_age"><option>Prefer not to say</option><option>Under 18</option><option>18 to 24</option><option>25 to 34</option><option>35 to 44</option><option>45 to 54</option><option>55 to 64</option><option>65 or older</option></select></label>'+
+  '<label for="b_funds">Rough money available to launch in the next 6 months<select id="b_funds"><option>Not sure yet</option><option>Under $1,000</option><option>$1,000 to $5,000</option><option>$5,000 to $25,000</option><option>$25,000 to $100,000</option><option>Over $100,000</option></select></label>'+
+  '<p class="fine">What happens next: your answers go straight to Gary at WiNK Industries by email and into WiNK\'s private request list. They are not posted or shared. WiNK uses them to reach you at the email or phone you gave.</p>'+
+  '<button class="cta" type="submit">Send to WiNK</button></form><div id="bout" hidden></div>'},
  helpline:{kick:'Opening soon',title:'Help Line',html:
   '<span class="soon">Not taking calls yet</span>'+
   '<p>A phone and video help desk for the questions people put off. Planned topics:</p>'+
@@ -252,7 +276,7 @@ function showPanel(k){document.getElementById('hint').classList.add('off');setTi
  var c=COPY[k];cur=k;
  panel.innerHTML='<div class="scroll"><p class="kick">'+c.kick+'</p><h2>'+c.title+'</h2>'+c.html+'</div><div class="foot"><button id="back" type="button">&larr; Back to the hall</button><span class="kick" style="font-size:11px">WiNK. Industries</span></div>';
  panel.hidden=false;void panel.offsetWidth;panel.classList.add('show');
- document.body.classList.add('inroom');
+ document.body.classList.add('inroom');bindBiz();
  var f=$('#qform');if(f)f.addEventListener('submit',function(e){e.preventDefault();
   var v=function(id){return $(id).value.trim()},o=$('#qout'),btn=f.querySelector('button[type=submit]');
   if(v('#q_web'))return; // bot
@@ -271,6 +295,21 @@ function showPanel(k){document.getElementById('hint').classList.add('off');setTi
    .then(function(r){return r.text()}).then(function(x){if(x.trim()!=='sent')throw 0;f.reset();o.innerHTML='<p><b>Request sent.</b></p>';reveal()})
    .catch(byEmail).then(function(){btn.disabled=false});});
 }
+
+function bindBiz(){var f=$('#bform');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+  var v=function(id){return $(id).value.trim()},o=$('#bout'),btn=f.querySelector('button[type=submit]');
+  if(v('#b_web'))return;
+  var helps=[].slice.call(f.querySelectorAll('input[name=b_help]:checked')).map(function(x){return x.value});
+  var note='Where they are: '+$('#b_stage').value+'\nWants help with: '+(helps.join(', ')||'(none ticked)')+'\nAge: '+$('#b_age').value+'\nMoney for the next 6 months: '+$('#b_funds').value+'\n\nThe business or idea:\n'+v('#b_about')+'\n\nExperience:\n'+(v('#b_exp')||'(left blank)');
+  var t='Hi WiNK, my name is '+v('#b_name')+(v('#b_biz')?' ('+v('#b_biz')+')':'')+'.\n\n'+note+'\n\nReach me at: '+v('#b_contact');
+  function reveal(){o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  function byEmail(){o.innerHTML='<p>Send this to <b style="user-select:all">'+CONTACT_EMAIL+'</b></p><div class="out" id="btext"></div><div class="row" style="margin-top:10px"><a class="cta" id="bmail" style="text-decoration:none">Open in email</a></div>';
+   $('#btext').textContent=t;$('#bmail').href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('WiNK business room: '+$('#b_stage').value)+'&body='+encodeURIComponent(t);reveal()}
+  if(!FORM_ENDPOINT){byEmail();return}
+  btn.disabled=true;
+  fetch(FORM_ENDPOINT,{method:'POST',body:new URLSearchParams({type:'quote',name:v('#b_name'),contact:v('#b_contact'),business:v('#b_biz'),what:'Business room: '+$('#b_stage').value,note:note})})
+   .then(function(r){return r.text()}).then(function(x){if(x.trim()!=='sent')throw 0;f.reset();o.innerHTML='<p><b>Sent to WiNK.</b> Your answers are with Gary now.</p>';reveal()})
+   .catch(byEmail).then(function(){btn.disabled=false})})}
 function hidePanel(){panel.classList.remove('show');document.body.classList.remove('inroom');cur=null;setTimeout(function(){if(!cur)panel.hidden=true},500)}
 panel.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
  if(t.id==='back'){leaveRoom();return}
@@ -885,7 +924,7 @@ api.skyToggle=function(what){var o=what==='lines'?SKY.lines:SKY.names;if(!o)retu
 api.skyPanel=function(){var el=document.getElementById('skytime');if(el)el.textContent=SKY.label;
  document.querySelectorAll('[data-sky]').forEach(function(b){var o=b.dataset.sky==='lines'?SKY.lines:SKY.names;b.setAttribute('aria-pressed',o?o.visible:true)})};
 
-var BUILD={screening:buildScreening,studio:buildStudio,helpline:buildHelp,newsroom:buildNews,shop:buildShop,green:buildGreen,sky:buildSky};
+var BUILD={screening:buildScreening,studio:buildStudio,helpline:buildHelp,newsroom:buildNews,shop:buildShop,green:buildGreen,sky:buildSky,business:buildStudio};
 function getRoom(k){if(!roomG[k]){var g=BUILD[k]();g.visible=false;rooms.add(g);roomG[k]=g}return roomG[k]}
 
 /* ---------- camera state ---------- */
