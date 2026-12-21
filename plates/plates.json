@@ -166,6 +166,30 @@
   },
   "right>entrance": {
    "l": "plates/mv-right-entrance.mp4"
+  },
+  "entrance>left": {
+   "l": "plates/mv-entrance-left.mp4"
+  },
+  "left>entrance": {
+   "l": "plates/mv-left-entrance.mp4"
+  },
+  "entrance>bar": {
+   "l": "plates/mv-entrance-bar.mp4"
+  },
+  "bar>entrance": {
+   "l": "plates/mv-bar-entrance.mp4"
+  },
+  "bar>paper": {
+   "l": "plates/mv-bar-paper.mp4"
+  },
+  "paper>bar": {
+   "l": "plates/mv-paper-bar.mp4"
+  },
+  "left>viewing": {
+   "l": "plates/mv-left-viewing.mp4"
+  },
+  "viewing>left": {
+   "l": "plates/mv-viewing-left.mp4"
   }
  },
  "hubContent": {
