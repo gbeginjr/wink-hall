@@ -191,6 +191,24 @@
   },
   "stage>signature": {
    "l": "plates/mv-stage-signature.mp4"
+  },
+  "signature>left": {
+   "l": "plates/mv-signature-left.mp4"
+  },
+  "stage>entrance": {
+   "l": "plates/mv-stage-entrance.mp4"
+  },
+  "right>left": {
+   "l": "plates/mv-right-left.mp4"
+  },
+  "stage>right": {
+   "l": "plates/mv-stage-right.mp4"
+  },
+  "entrance>stage": {
+   "l": "plates/mv-entrance-stage.mp4"
+  },
+  "right>stage": {
+   "l": "plates/mv-right-stage.mp4"
   }
  }
 }
