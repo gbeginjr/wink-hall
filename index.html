@@ -338,7 +338,7 @@ var AUD=(function(){
 })();
 
 /* ---------- API shared with the 3D side ---------- */
-var api={vids:[],goRoom:function(){},goBar:function(){},leave:function(){}};
+var api={vids:[],goRoom:function(){},goBar:function(){},leave:function(){}};api.openPaper=function(){openPaper()};api.showPanel=function(k){showPanel(k)};api.hidePanel=function(){hidePanel()};
 function goRoom(k,fromPanel){if(GL)api.goRoom(k,fromPanel);else{showPanel(k)}}
 function goBar(){if(GL)api.goBar()}
 function leaveRoom(){if(GL)api.leave();else hidePanel()}

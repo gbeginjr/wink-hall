@@ -1,11 +1,13 @@
 {
+ "hub": "entrance",
  "start": "entrance",
  "order": [
   "entrance",
-  "signature",
-  "stage",
   "left",
-  "right"
+  "right",
+  "bar",
+  "paper",
+  "viewing"
  ],
  "spots": {
   "entrance": {
@@ -15,200 +17,205 @@
    "zones": [
     {
      "x": 0,
-     "y": 12,
-     "w": 20,
-     "h": 76,
-     "label": "Dressing rooms, left",
-     "go": "left"
-    },
-    {
-     "x": 30,
-     "y": 22,
-     "w": 40,
-     "h": 50,
-     "label": "The stage",
-     "go": "stage"
-    },
-    {
-     "x": 80,
-     "y": 12,
-     "w": 20,
-     "h": 76,
-     "label": "Dressing rooms, right",
-     "go": "right"
-    },
-    {
-     "x": 22,
-     "y": 74,
-     "w": 30,
-     "h": 26,
-     "label": "Camera",
-     "go": "signature"
-    }
-   ]
-  },
-  "signature": {
-   "label": "Camera",
-   "l": "plates/02-signature.mp4",
-   "poster": "plates/02-signature.jpg",
-   "zones": [
-    {
-     "x": 38,
-     "y": 20,
-     "w": 50,
-     "h": 55,
-     "label": "The stage",
-     "go": "stage"
-    },
-    {
-     "x": 0,
-     "y": 5,
-     "w": 18,
-     "h": 40,
-     "label": "Dressing rooms, left",
-     "go": "left"
-    },
-    {
-     "x": 88,
      "y": 10,
-     "w": 12,
-     "h": 70,
-     "label": "Back to the entrance",
-     "go": "entrance"
-    }
-   ]
-  },
-  "stage": {
-   "label": "The Stage",
-   "l": "plates/03-stage.mp4",
-   "poster": "plates/03-stage.jpg",
-   "zones": [
+     "w": 24,
+     "h": 78,
+     "label": "Dressing rooms, left",
+     "go": "left"
+    },
     {
-     "x": 28,
-     "y": 26,
-     "w": 44,
-     "h": 28,
+     "x": 34,
+     "y": 22,
+     "w": 32,
+     "h": 36,
      "label": "The bar",
      "go": "bar"
     },
     {
-     "x": 0,
-     "y": 15,
-     "w": 16,
-     "h": 70,
-     "label": "Dressing rooms, left",
-     "go": "left"
-    },
-    {
-     "x": 84,
-     "y": 15,
-     "w": 16,
-     "h": 70,
+     "x": 76,
+     "y": 10,
+     "w": 24,
+     "h": 78,
      "label": "Dressing rooms, right",
      "go": "right"
-    },
-    {
-     "x": 30,
-     "y": 80,
-     "w": 40,
-     "h": 20,
-     "label": "Back to the entrance",
-     "go": "entrance"
     }
    ]
   },
   "left": {
    "label": "Dressing Rooms, Left",
-   "l": "plates/04-left.mp4",
-   "poster": "plates/04-left.jpg",
+   "l": "plates/10-left.mp4",
+   "poster": "plates/10-left.jpg",
    "zones": [
     {
-     "x": 2,
-     "y": 15,
-     "w": 58,
-     "h": 70,
-     "label": "Choose a room",
-     "go": "wall:L"
+     "x": 13,
+     "y": 20,
+     "w": 17,
+     "h": 57,
+     "label": "Screening Room",
+     "go": "screening"
     },
     {
-     "x": 64,
-     "y": 20,
-     "w": 36,
-     "h": 55,
-     "label": "The stage",
-     "go": "stage"
+     "x": 35,
+     "y": 26,
+     "w": 12,
+     "h": 47,
+     "label": "The Studio",
+     "go": "studio"
+    },
+    {
+     "x": 51,
+     "y": 28,
+     "w": 9,
+     "h": 43,
+     "label": "The Newsroom",
+     "go": "newsroom"
+    },
+    {
+     "x": 60.5,
+     "y": 29,
+     "w": 7,
+     "h": 41,
+     "label": "Help Line",
+     "go": "helpline"
     }
    ]
   },
   "right": {
    "label": "Dressing Rooms, Right",
-   "l": "plates/05-right.mp4",
-   "poster": "plates/05-right.jpg",
+   "l": "plates/11-right.mp4",
+   "poster": "plates/11-right.jpg",
    "zones": [
     {
-     "x": 40,
-     "y": 10,
-     "w": 58,
-     "h": 75,
-     "label": "Choose a room",
-     "go": "wall:R"
+     "x": 69,
+     "y": 16,
+     "w": 18,
+     "h": 64,
+     "label": "The Shop",
+     "go": "shop"
     },
     {
-     "x": 0,
-     "y": 20,
-     "w": 36,
-     "h": 55,
-     "label": "The stage",
-     "go": "stage"
+     "x": 46,
+     "y": 29,
+     "w": 9.5,
+     "h": 44,
+     "label": "Green Room",
+     "go": "green"
+    },
+    {
+     "x": 33,
+     "y": 34,
+     "w": 6,
+     "h": 37,
+     "label": "Constellation Room",
+     "go": "sky"
     }
    ]
+  },
+  "bar": {
+   "label": "The Bar",
+   "l": "plates/12-bar.mp4",
+   "poster": "plates/12-bar.jpg",
+   "zones": [
+    {
+     "x": 38,
+     "y": 60,
+     "w": 24,
+     "h": 24,
+     "label": "The Garezette",
+     "go": "paper"
+    },
+    {
+     "x": 60,
+     "y": 56,
+     "w": 18,
+     "h": 30,
+     "label": "Business card",
+     "go": "contact"
+    }
+   ],
+   "panel": "hub",
+   "room": "bar"
+  },
+  "paper": {
+   "label": "The Garezette",
+   "l": "plates/13-paper.mp4",
+   "poster": "plates/13-paper.jpg",
+   "zones": [
+    {
+     "x": 22,
+     "y": 22,
+     "w": 58,
+     "h": 64,
+     "label": "Open the Garezette",
+     "go": "openpaper"
+    }
+   ]
+  },
+  "viewing": {
+   "label": "Screening Room",
+   "l": "plates/14-viewing.mp4",
+   "poster": "plates/14-viewing.jpg",
+   "zones": [],
+   "panel": "screening",
+   "room": "screening"
   }
  },
  "moves": {
-  "right>entrance": {
-   "l": "plates/mv-right-entrance.mp4"
-  },
-  "signature>stage": {
-   "l": "plates/mv-signature-stage.mp4"
-  },
-  "stage>left": {
-   "l": "plates/mv-stage-left.mp4"
-  },
-  "left>right": {
-   "l": "plates/mv-left-right.mp4"
-  },
-  "left>stage": {
-   "l": "plates/mv-left-stage.mp4"
-  },
-  "signature>entrance": {
-   "l": "plates/mv-signature-entrance.mp4"
-  },
   "entrance>right": {
    "l": "plates/mv-entrance-right.mp4"
   },
-  "entrance>signature": {
-   "l": "plates/mv-entrance-signature.mp4"
-  },
-  "stage>signature": {
-   "l": "plates/mv-stage-signature.mp4"
-  },
-  "signature>left": {
-   "l": "plates/mv-signature-left.mp4"
-  },
-  "stage>entrance": {
-   "l": "plates/mv-stage-entrance.mp4"
-  },
-  "right>left": {
-   "l": "plates/mv-right-left.mp4"
-  },
-  "stage>right": {
-   "l": "plates/mv-stage-right.mp4"
-  },
-  "entrance>stage": {
-   "l": "plates/mv-entrance-stage.mp4"
-  },
-  "right>stage": {
-   "l": "plates/mv-right-stage.mp4"
+  "right>entrance": {
+   "l": "plates/mv-right-entrance.mp4"
   }
+ },
+ "hubContent": {
+  "title": "The Bar",
+  "sections": [
+   {
+    "title": "Right now",
+    "items": [
+     {
+      "title": "The Garezette",
+      "text": "Pick up today's paper from the bar.",
+      "go": "paper"
+     },
+     {
+      "title": "What WiNK is working on now",
+      "text": "Gary to fill in.",
+      "placeholder": true
+     }
+    ]
+   },
+   {
+    "title": "Coming up",
+    "items": [
+     {
+      "title": "Upcoming WiNK projects and dates",
+      "text": "Gary to fill in.",
+      "placeholder": true
+     }
+    ]
+   },
+   {
+    "title": "Past",
+    "items": [
+     {
+      "title": "Past work",
+      "text": "Walk into the Screening Room.",
+      "go": "screening"
+     }
+    ]
+   },
+   {
+    "title": "Contact",
+    "items": [
+     {
+      "title": "Business card",
+      "text": "How to reach WiNK.",
+      "go": "contact"
+     }
+    ]
+   }
+  ]
  }
 }
