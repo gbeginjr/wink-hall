@@ -1,0 +1,10 @@
+{"start":"entrance",
+ "order":["entrance","signature","stage","left","right"],
+ "spots":{
+  "entrance":{"label":"Entrance","l":"plates/01-entrance.mp4","poster":"plates/01-entrance.jpg","doors":[]},
+  "signature":{"label":"Camera","l":"plates/02-signature.mp4","poster":"plates/02-signature.jpg","doors":[]},
+  "stage":{"label":"The Stage","l":"plates/03-stage.mp4","poster":"plates/03-stage.jpg","doors":[]},
+  "left":{"label":"Dressing Rooms, Left","l":"plates/04-left.mp4","poster":"plates/04-left.jpg","doors":[]},
+  "right":{"label":"Dressing Rooms, Right","l":"plates/05-right.mp4","poster":"plates/05-right.jpg","doors":[]}
+ },
+ "moves":{}}

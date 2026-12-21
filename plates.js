@@ -37,7 +37,8 @@ function start(cfg){
  function show(v){v.style.opacity=1;(v===vA?vB:vA).style.opacity=0;front=v}
  function load(v,s,loop){return new Promise(function(res){v.loop=!!loop;if(v.getAttribute('src')!==s){v.src=s}v.currentTime=0;var go=function(){v.removeEventListener('canplay',go);var p=v.play();if(p&&p.catch)p.catch(function(){});res()};if(v.readyState>=3)go();else v.addEventListener('canplay',go)})}
  function other(){return front===vA?vB:vA}
- function setSpot(k){cur=k;var s=spots[k];where.textContent=s.label||'';layoutHS()}
+ function setSpot(k){cur=k;var s=spots[k];where.textContent=s.label||'';layoutHS();prefetchNear()}
+ function prefetchNear(){var i=order.indexOf(cur);[order[(i+1)%order.length],order[(i-1+order.length)%order.length]].forEach(function(k){var u=src(spots[k]);if(D.querySelector('link[href="'+u+'"]'))return;var l=D.createElement('link');l.rel='prefetch';l.as='video';l.href=u;D.head.appendChild(l)})}
  function goSpot(k){if(busy||k===cur||!spots[k])return Promise.resolve();busy=true;hs.innerHTML='';
   var mv=moves[cur+'>'+k],b=other(),p;
   if(mv){p=load(b,src(mv),false).then(function(){show(b);return new Promise(function(r){b.onended=r})})}else p=Promise.resolve();
@@ -64,10 +65,9 @@ function start(cfg){
  var sx=null;box.addEventListener('pointerdown',function(e){sx=e.clientX});box.addEventListener('pointerup',function(e){if(sx!=null&&Math.abs(e.clientX-sx)>60)step(e.clientX<sx?1:-1);sx=null});
  addEventListener('keydown',function(e){if(box.classList.contains('off'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
  var lastP=portrait();addEventListener('resize',function(){if(portrait()!==lastP){lastP=portrait();load(front,src(spots[cur]),true)}layoutHS()});
- D.body.classList.add('cinema');var hint=D.getElementById('hint');if(hint)hint.textContent=portrait()?'Swipe to move · tap a door':'Arrows or swipe to move · click a door';
+ D.body.classList.add('cinema');var hint=D.getElementById('hint');if(hint)hint.textContent=portrait()?'Swipe to move · pick a room below':'Arrows or swipe to move · pick a room below';
+ if(spots[cur].poster){box.style.background='#000 url('+spots[cur].poster+') center/cover no-repeat'}
  load(vA,src(spots[cur]),true).then(function(){show(vA);setSpot(cur)});
  vA.addEventListener('loadedmetadata',layoutHS);vB.addEventListener('loadedmetadata',layoutHS);
- /* preload the rest, gently */
- setTimeout(function(){order.forEach(function(k){var l=D.createElement('link');l.rel='prefetch';l.href=src(spots[k]);D.head.appendChild(l)})},4000);
 }
 })();
