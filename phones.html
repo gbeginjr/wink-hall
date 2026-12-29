@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>WiNK phone trade-in</title>
+<meta name="claude:search" content="A phone trade-in page for WiNK Industries. A visitor picks a phone, its condition and a way to hand it over, sees or requests an offer, and sends the details. Dark spotlight stage look in amber and cream. Also a cash for phones or phone buyback form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0705"><meta name="robots" content="noindex">
+<meta name="description" content="Sell your phone to WiNK Industries in Westbrook, Maine. By mail or in person.">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0705;--cream:#f1ead9;--copper:#d39a73;--amber:#ffb36b;--mute:#a79a88;--line:rgba(241,234,217,.2);--display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;--body:Figtree,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ink);color:var(--cream);font:16.5px/1.55 var(--body);overflow-x:clip}
+a{color:var(--amber)}:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+header.stage{position:relative;min-height:min(46vh,400px);display:flex;align-items:flex-end;background:#0a0705 url(stage_plate.jpg) center 42%/cover no-repeat}
+header.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.25),rgba(10,7,5,.55) 55%,var(--ink))}
+.in{position:relative;z-index:1;width:100%;max-width:1080px;margin:auto;padding:0 20px}
+header .in{margin-bottom:0;padding-bottom:26px}
+h1{font:800 clamp(44px,9vw,84px)/.95 var(--display);margin:0;text-shadow:0 3px 30px #000}
+header p{margin:8px 0 0;font-size:18px}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:26px!important;padding-bottom:56px!important}
+h2{font:800 28px/1.1 var(--display);margin:0 0 12px}
+aside ol{margin:0;padding-left:22px}aside li{padding:6px 0}
+form{display:flex;flex-direction:column;gap:14px}
+input,select,textarea{font:inherit;color:var(--cream);background:rgba(241,234,217,.07);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+select option{background:#1a120d}textarea{min-height:84px;resize:vertical}
+.cta{background:var(--amber);color:#1a0f07;border:0;border-radius:10px;padding:12px 22px;font:700 16px var(--body);cursor:pointer;align-self:flex-start}
+.cta.ghost{background:none;color:var(--cream);border:1px solid var(--line)}
+.out{font-size:14.5px;white-space:pre-wrap;background:rgba(241,234,217,.06);border:1px dashed var(--line);border-radius:8px;padding:12px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:20px 0 34px}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr);gap:34px}}
+</style></head><body>
+<header class="stage"><div class="in"><h1>Cash for phones</h1><p>WiNK Industries, Westbrook, Maine</p></div></header>
+<main class="in"><section id="trade" aria-label="Get an offer"></section>
+<aside><h2>How it works</h2><ol><li>Say which phone you have and what shape it is in.</li><li>Get your offer.</li><li>Mail it in, or meet Gary in person.</li><li>Gary checks the phone and your ID, then pays you.</li></ol></aside></main>
+<footer><div class="in">Questions? <a href="mailto:winkindustries207@gmail.com">winkindustries207@gmail.com</a><br><a href="./">Walk the Hall of WiNK</a></div></footer>
+<script src="trade-in.js"></script><script>WinkTrade.mount(document.getElementById('trade'));</script>
+</body></html>
