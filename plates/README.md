@@ -1,16 +1,11 @@
 # Hall video plates
 
-Put the Flow (or Unreal) clips here and list them in `plates.json`. While there is no
-`plates.json` in this folder, the site shows the 3D hall instead.
+Clips are listed in `plates.json`. Without that file the site shows the 3D hall instead.
 
-Format of plates.json:
-
-    {"start":"entrance","order":["entrance","signature","stage","left","right"],
-     "spots":{"entrance":{"label":"Entrance","l":"plates/01-entrance.mp4","p":"plates/01-entrance-9x16.mp4",
-                          "doors":[{"k":"studio","x":12,"y":30,"w":9,"h":38}], "doorsP":[...]}},
-     "moves":{"entrance>stage":{"l":"plates/m-entrance-stage.mp4","p":"..."}}}
-
-- l = landscape 16:9 clip, p = portrait 9:16 clip (optional). Spots loop, moves play once.
-- doors = clickable areas in % of the clip frame. k is a room key (screening, studio, newsroom,
-  helpline, shop, green, sky), "bar", or "spot" with "to":"<spot>". doorsP is the same for portrait.
-- Optional "clip":"<move key>" on a door plays that move before entering the room.
+- `spots`: looping views. `l` = 16:9 clip, `p` = optional 9:16 clip, `poster` = still, `focus` = the % across
+  the picture that phones centre on, `still: true` = the clip is a held still, so the site adds a slow drift and
+  smoke. Remove `still` when a real Flow loop replaces it.
+- `zones`: clickable areas in % of the frame. `go` is another spot, a room key, `openpaper`, `hub` or `contact`.
+  Door signs, the bottom bar and the "Where do you want to go?" menu are all built from these zones.
+- `moves`: `go-*.mp4` are the ~2 s glides. They are made from the original 8 s Flow clips (`mv-*.mp4`) with
+  `wink-setup/whip-moves.py` in the project folder.

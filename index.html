@@ -324,7 +324,7 @@ var paper=$('#paper');
 function openPaper(){var f=$('#pframe');if(!f.getAttribute('src'))f.src='garezette_soon.html';paper.classList.add('show');paper.setAttribute('aria-hidden','false');$('#pclose').focus()}
 function closePaper(){paper.classList.remove('show');paper.setAttribute('aria-hidden','true');if(api.paperDown)api.paperDown()}
 $('#pclose').addEventListener('click',closePaper);
-addEventListener('keydown',function(e){if(e.key==='Escape'){if(paper.classList.contains('show'))closePaper();else if(cur)leaveRoom()}});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(paper.classList.contains('show'))closePaper();else if(cur)leaveRoom();else return;e.winkDone=true}});
 
 /* sound */
 var soundOn=false;
@@ -370,14 +370,16 @@ var AUD=(function(){
   var g=ctx.createGain();g.gain.value=(vol||1)*(.55+Math.random()*.15);
   var pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
   s.connect(g);if(pan){pan.pan.value=alt?.12:-.12;g.connect(pan);pan.connect(dry);pan.connect(conv)}else{g.connect(dry);g.connect(conv)}s.start()}
- function whoosh(){if(!ctx||!on)return;var s=ctx.createBufferSource();s.buffer=noiseBuf(1.2,'white');var f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
-  var g=ctx.createGain(),t=ctx.currentTime;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2400,t+.5);f.frequency.exponentialRampToValueAtTime(500,t+1.1);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.4);g.gain.linearRampToValueAtTime(0,t+1.1);s.connect(f);f.connect(g);g.connect(dry);g.connect(conv);s.start()}
- return {unlock:unlock,setOn:function(v){on=v;apply()},setScene:function(k){scene=k;apply()},step:step,whoosh:whoosh}
+ function whoosh(d){if(!ctx||!on)return;d=d||1.1;var s=ctx.createBufferSource();s.buffer=noiseBuf(1.2,'white');var f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
+  var g=ctx.createGain(),t=ctx.currentTime;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(2400,t+d*.45);f.frequency.exponentialRampToValueAtTime(500,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+d*.36);g.gain.linearRampToValueAtTime(0,t+d);s.connect(f);f.connect(g);g.connect(dry);g.connect(conv);s.start()}
+ /* a door latch: one low knock */
+ function thunk(){if(!ctx||!on)return;var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(48,t+.16);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.26);o.connect(g);g.connect(dry);g.connect(conv);o.start();o.stop(t+.3)}
+ return {thunk:thunk,unlock:unlock,setOn:function(v){on=v;apply()},setScene:function(k){scene=k;apply()},step:step,whoosh:whoosh}
 })();
 
 /* ---------- API shared with the 3D side ---------- */
-var api={vids:[],goRoom:function(){},goBar:function(){},leave:function(){}};api.openPaper=function(){openPaper()};api.showPanel=function(k){showPanel(k)};api.hidePanel=function(){hidePanel()};
+var api={vids:[],goRoom:function(){},goBar:function(){},leave:function(){}};api.openPaper=function(){openPaper()};api.showPanel=function(k){showPanel(k)};api.hidePanel=function(){hidePanel()};api.whoosh=function(d){AUD.whoosh(d)};api.thunk=function(){AUD.thunk()};
 function goRoom(k,fromPanel){if(GL)api.goRoom(k,fromPanel);else{showPanel(k)}}
 function goBar(){if(GL)api.goBar()}
 function leaveRoom(){if(GL)api.leave();else hidePanel()}
@@ -939,7 +941,7 @@ function applyCamera(t){
  camera.rotation.y=S.yaw+S.dyaw+S.px*.015;camera.rotation.x=clamp(S.pitch+S.dpitch-S.py*.01,-1.3,1.3);
 }
 function tween(ms,fn){return new Promise(function(res){if(reduce){fn(1);res();return}var t0=performance.now();(function f(){var k=clamp((performance.now()-t0)/ms,0,1);fn(ease(k));if(k<1)requestAnimationFrame(f);else res()})()})}
-function flash(on){$('#flash').classList.toggle('on',on);return new Promise(function(r){setTimeout(r,on?520:60)})}
+function flash(on){$('#flash').classList.toggle('on',on);return new Promise(function(r){setTimeout(r,on?(CINE()?210:520):60)})}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
 /* hall movement */
@@ -958,6 +960,8 @@ function toHall(){if(S.busy)return;S.busy=true;moveTo(0,10,0,0,1600).then(functi
 function doorFront(k){var R=ROOMS[k];var left=R.wall==='L';return {x:left?-(HW-2.4):(HW-2.4),z:R.z,yaw:left?Math.PI/2:-Math.PI/2}}
 api.goRoom=function(k,fromPanel){
  if(S.busy)return;S.busy=true;hidePanelSoft();
+ /* film plates: the glide already walked you to the door, so go straight in */
+ if(CINE()){AUD.whoosh(.6);setActiveChip(k);flash(true).then(function(){if(S.mode==='room')exitRoomState();enterRoomState(k);cineSync();return wait(60)}).then(function(){return flash(false)}).then(function(){S.busy=false;showPanel(k);if(k==='screening')startVideos()});return}
  var prom=Promise.resolve();
  if(S.mode==='room'){prom=flash(true).then(function(){exitRoomState();S.x=0;S.z=8;S.yaw=0;return flash(false)})}
  prom.then(function(){var d=doorFront(k);var D=doors[k];D.target=1;setActiveChip(k);return moveTo(d.x,d.z,d.yaw,0,fromPanel?900:1700)})
@@ -968,7 +972,10 @@ function enterRoomState(k){var R=getRoom(k);S.mode='room';S.room=R;S.curKey=k;ha
  if(k==='sky'){scene.background.set(0x000000);skyUniforms.dpr.value=DPR}AUD.setScene(k==='sky'?'sky':'room');
  for(var d in doors){doors[d].target=0}}
 function exitRoomState(){stopVideos();S.mode='hall';S.room=null;hall.visible=true;mirror.visible=false;rooms.visible=false;scene.fog.density=.011;scene.background.set(0x060403);AUD.setScene('hall');for(var kk in roomG)roomG[kk].visible=false}
-api.leave=function(){if(S.busy||S.mode!=='room'){hidePanel();return}S.busy=true;var k=S.curKey;hidePanel();flash(true).then(function(){exitRoomState();var d=doorFront(k);S.x=d.x;S.z=d.z;S.yaw=d.yaw+(ROOMS[k].wall==='L'?.35:-.35);S.pitch=0;S.dyaw=0;S.dpitch=0;doors[k].open=1;doors[k].target=1;return flash(false)})
+function cineSync(){if(api.cineSync)api.cineSync()}
+api.leave=function(){if(S.busy||S.mode!=='room'){hidePanel();return}S.busy=true;var k=S.curKey;hidePanel();
+ if(CINE()){AUD.whoosh(.6);flash(true).then(function(){exitRoomState();S.busy=false;setActiveChip(null);cineSync();return flash(false)});return}
+ flash(true).then(function(){exitRoomState();var d=doorFront(k);S.x=d.x;S.z=d.z;S.yaw=d.yaw+(ROOMS[k].wall==='L'?.35:-.35);S.pitch=0;S.dyaw=0;S.dpitch=0;doors[k].open=1;doors[k].target=1;return flash(false)})
  .then(function(){var dd=doorFront(k);return ROOMS[k].z<-6?moveTo(dd.x,Math.max(ROOMS[k].z+3.5,-13.5),0,0,1500):moveTo(0,Math.max(zMin,Math.min(zMax,ROOMS[k].z+4)),0,0,1500)}).then(function(){doors[k].target=0;S.busy=false;setActiveChip(null)})}
 function setActiveChip(k){document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.room===k)})}
 function startVideos(){api.vids.forEach(function(v){v.muted=!soundOn;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
@@ -1039,7 +1046,7 @@ canvas.addEventListener('touchmove',function(e){e.preventDefault()},{passive:fal
 /* ---------- intro ---------- */
 var sig=$('#sig'),sigv=$('#sigv'),introDone=false;
 function finishIntro(){if(introDone)return;introDone=true;sigv.pause();sig.classList.remove('on');$('#intro').classList.add('gone');
- S.busy=true;S.z=20;S.dyaw=0;S.pitch=.06;moveTo(0,10.5,0,0,reduce?1:5200).then(function(){S.busy=false;setTimeout(function(){if(S.mode==='hall'&&S.z>8)hideHint()},9000)})}
+ S.busy=true;S.z=20;S.dyaw=0;S.pitch=.06;moveTo(0,10.5,0,0,reduce||CINE()?1:5200).then(function(){S.busy=false;setTimeout(function(){if(S.mode==='hall'&&S.z>8)hideHint()},9000)})}
 $('#enter').addEventListener('click',function(){
  $('#intro').classList.add('gone');
  var ok=false;sigv.src='wink_open.mp4';sigv.muted=!soundOn&&false;
