@@ -9,3 +9,6 @@ Clips are listed in `plates.json`. Without that file the site shows the 3D hall 
   Door signs, the bottom bar and the "Where do you want to go?" menu are all built from these zones.
 - `moves`: `go-*.mp4` are the ~2 s glides. They are made from the original 8 s Flow clips (`mv-*.mp4`) with
   `wink-setup/whip-moves.py` in the project folder.
+- `zones[].lift`: raises a door sign by that % of the picture so close neighbours do not overlap.
+- Any press, the Skip button, Space, Enter or Escape ends a glide at once.
+- `go-entrance-right.mp4` is joined with a whip pan by `wink-setup/whip-join.py`.
