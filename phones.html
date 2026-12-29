@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>WiNK phone trade-in</title>
-<meta name="claude:search" content="A phone trade-in page for WiNK Industries. A visitor picks a phone, its condition and a way to hand it over, sees or requests an offer, and sends the details. Dark spotlight stage look in amber and cream. Also a cash for phones or phone buyback form.">
+<meta name="claude:search" content="A phone trade-in page for WiNK Industries. A visitor picks a phone, its condition and a way to hand it over, sees or requests an offer, and sends the details. Super G, a caped superhero with a rainbow neon G logo, over dark storm clouds. Also a cash for phones or phone buyback form.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0705"><meta name="robots" content="noindex">
 <meta name="description" content="Sell your phone to WiNK Industries in Westbrook, Maine. By mail or in person.">
@@ -12,10 +12,13 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ink);color:var(--cream);font:16.5px/1.55 var(--body);overflow-x:clip}
 a{color:var(--amber)}:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-header.stage{position:relative;min-height:min(46vh,400px);display:flex;align-items:flex-end;background:#0a0705 url(stage_plate.jpg) center 42%/cover no-repeat}
-header.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,5,.25),rgba(10,7,5,.55) 55%,var(--ink))}
+header.stage{position:relative;height:min(64vh,600px);min-height:400px;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+header.stage video{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:1080/606;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}
+header.stage::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,transparent,var(--ink))}
+@media(min-width:1500px){header.stage video{right:calc(50% - 750px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 84%,transparent)}}
+@media(max-width:780px){header.stage{height:auto;min-height:0;display:block}header.stage video{position:static;display:block;width:132%;height:auto;margin-left:-17%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}header.stage::after{display:none}header.stage .in{margin-top:-14px}}
 .in{position:relative;z-index:1;width:100%;max-width:1080px;margin:auto;padding:0 20px}
-header .in{margin-bottom:0;padding-bottom:26px}
+header h1{max-width:5.2em}header .in{margin-bottom:0;padding-bottom:26px}
 h1{font:800 clamp(44px,9vw,84px)/.95 var(--display);margin:0;text-shadow:0 3px 30px #000}
 header p{margin:8px 0 0;font-size:18px}
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding-top:26px!important;padding-bottom:56px!important}
@@ -24,15 +27,21 @@ aside ol{margin:0;padding-left:22px}aside li{padding:6px 0}
 form{display:flex;flex-direction:column;gap:14px}
 input,select,textarea{font:inherit;color:var(--cream);background:rgba(241,234,217,.07);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
 select option{background:#1a120d}textarea{min-height:84px;resize:vertical}
-.cta{background:var(--amber);color:#1a0f07;border:0;border-radius:10px;padding:12px 22px;font:700 16px var(--body);cursor:pointer;align-self:flex-start}
+.cta{background:#b8141b;color:#fff6ea;border:0;border-radius:10px;padding:12px 22px;font:700 16px var(--body);cursor:pointer;align-self:flex-start}
 .cta.ghost{background:none;color:var(--cream);border:1px solid var(--line)}
 .out{font-size:14.5px;white-space:pre-wrap;background:rgba(241,234,217,.06);border:1px dashed var(--line);border-radius:8px;padding:12px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:20px 0 34px}
 @media(max-width:780px){main{grid-template-columns:minmax(0,1fr);gap:34px}}
 </style></head><body>
-<header class="stage"><div class="in"><h1>Cash for phones</h1><p>WiNK Industries, Westbrook, Maine</p></div></header>
+<header class="stage"><video id="hero" src="super-g-hero.mp4" poster="super-g-hero.jpg" muted playsinline preload="auto" aria-label="Super G in his red suit and cape behind his glowing logo"></video><div class="in"><h1>Cash for phones</h1><p>WiNK Industries, Westbrook, Maine</p></div></header>
 <main class="in"><section id="trade" aria-label="Get an offer"></section>
 <aside><h2>How it works</h2><ol><li>Say which phone you have and what shape it is in.</li><li>Get your offer.</li><li>Super G walks you through the IMEI number, turning off Find My iPhone or removing the Google account, and the factory reset.</li><li>Mail it in, or meet Gary in person.</li><li>Gary checks the phone and your ID, then pays you.</li></ol></aside></main>
 <footer><div class="in">Questions? <a href="mailto:winkindustries207@gmail.com">winkindustries207@gmail.com</a><br><a href="./">Walk the Hall of WiNK</a></div></footer>
-<script src="super-g.js"></script><script src="trade-in.js"></script><script>WinkTrade.page(document.getElementById('trade'));</script>
+<script src="super-g.js"></script><script src="trade-in.js"></script><script>
+WinkTrade.page(document.getElementById('trade'));
+/* the WiNK opening plays once a visit, then Super G powers up in the header and holds */
+(function(){var h=document.getElementById('hero'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=/[?&]guide=/.test(location.search);
+ try{seen=seen||sessionStorage.getItem('winkOpening');sessionStorage.setItem('winkOpening','1')}catch(e){}
+ (seen||calm?Promise.resolve():WinkSuperG.signature('open')).then(function(){if(!calm){var p=h.play();if(p&&p.catch)p.catch(function(){})}})})();
+</script>
 </body></html>

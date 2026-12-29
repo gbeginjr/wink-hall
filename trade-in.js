@@ -31,12 +31,12 @@ var CHECKS=[
 function imeiOk(v){if(!/^\d{15}$/.test(v)||/^(\d)\1+$/.test(v))return false;for(var t=0,i=0;i<15;i++){var d=+v[i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0}
 
 var CSS='.wt{display:flex;flex-direction:column;gap:14px}.wt[hidden],.wt [hidden]{display:none!important}'+
-'.wt ol.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}#panel .wt ol.steps{flex-direction:row}.wt .steps li,#panel .wt .steps li{flex:1;border:0;border-top:3px solid var(--line);padding:6px 0 0;font-size:13px;color:var(--mute);line-height:1.3}.wt .steps li.on,#panel .wt .steps li.on{border-color:var(--amber);color:var(--cream)}'+
+'.wt ol.steps{display:flex;gap:6px;list-style:none;margin:0;padding:0}#panel .wt ol.steps{flex-direction:row}.wt .steps li,#panel .wt .steps li{flex:1;border:0;border-top:3px solid var(--line);padding:6px 0 0;font-size:13px;color:var(--mute);line-height:1.3}.wt .steps li.on,#panel .wt .steps li.on{border-color:#ff3b45;color:var(--cream)}#panel .wt .steps li.on:nth-child(2),.wt .steps li.on:nth-child(2){border-color:#ffd23a}#panel .wt .steps li.on:nth-child(3),.wt .steps li.on:nth-child(3){border-color:#2fdd68}#panel .wt .steps li.on:nth-child(4),.wt .steps li.on:nth-child(4){border-color:#3a8bff}#panel .wt .steps li.on:nth-child(5),.wt .steps li.on:nth-child(5){border-color:#e04bee}'+
 '.wt fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.wt h3{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.05;margin:0;outline:none}'+
 '.wt label.f{font-size:13.5px;letter-spacing:0;text-transform:none;color:#d5c9b6;display:flex;flex-direction:column;gap:5px}.wt input:not([type=radio]):not([type=checkbox]),.wt select,.wt textarea{font-size:16px;min-height:44px}'+
 '.wt .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wt .pick{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;font-size:14.5px;line-height:1.4;letter-spacing:0;text-transform:none;color:var(--cream)}'+
 '.wt .pick:hover{border-color:var(--copper)}.wt .pick:has(input:checked){border-color:var(--amber);background:rgba(255,179,107,.1)}.wt .pick input{width:18px;height:18px;margin:1px 0 0;padding:0;accent-color:var(--amber)}.wt .pick b{display:block;font-size:15.5px}.wt .pick span span{color:#cbbfac}'+
-'.wt .offer{border:1px solid var(--amber);border-radius:12px;padding:16px;background:rgba(255,179,107,.08)}.wt .offer strong{display:block;font-family:var(--display);font-weight:800;font-size:58px;line-height:1;color:var(--amber)}.wt .offer strong.ask{font-size:31px}.wt .offer p{margin:8px 0 0}'+
+'.wt .offer{border:2px solid transparent;border-radius:12px;padding:16px;background:linear-gradient(#100b10,#100b10) padding-box,var(--sgr) border-box}.wt .offer strong{display:block;font-family:var(--display);font-weight:800;font-size:58px;line-height:1;color:var(--amber)}.wt .offer strong.ask{font-size:31px}.wt .offer p{margin:8px 0 0}'+
 '.wt .err{color:#ffc2a3;font-size:14.5px;margin:0;line-height:1.45}.wt .note{font-size:13.5px;color:#cbbfac;margin:0;line-height:1.5}.wt .ph{border:1px dashed var(--copper);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.45;color:#e9c6a8;margin:0}'+
 '.wt .nav{display:flex;gap:10px;flex-wrap:wrap}.wt .cta{min-height:46px}.wt .cta:disabled{opacity:.6}.wt .hp{position:absolute;left:-9999px;width:1px;height:1px}';
 
@@ -79,8 +79,7 @@ function mount(host){
  /* 4 get it ready */
  var im=inp('wt_imei','IMEI number (15 digits)',{inputmode:'numeric',autocomplete:'off',maxlength:20}),noIm=E('label',{cls:'pick'},[E('input',{type:'checkbox',id:'wt_noimei'}),E('span',{text:'The phone will not turn on, so I cannot do these steps.'})]);
  var gHost=E('div'),gKind='',gState={};
- var pr=page('Super G verification',[E('p',{cls:'note',text:'Super G walks you through getting the phone ready, one step at a time. Each part has to be confirmed before the next one opens.'}),im.l,E('p',{cls:'note',text:'Dial *#06# on the phone to see it. It is also in Settings under About. WiNK runs this number through a phone history service to check for theft reports, unpaid bills and locks.'}),noIm,gHost,
-  CFG.demo?E('p',{cls:'ph',text:'Placeholder: this Super G emblem is a stand-in until Gary sends his own.'}):null]);
+ var pr=page('Super G verification',[E('p',{cls:'note',text:'Super G walks you through getting the phone ready, one step at a time. Each part has to be confirmed before the next one opens.'}),im.l,E('p',{cls:'note',text:'Dial *#06# on the phone to see it. It is also in Settings under About. WiNK runs this number through a phone history service to check for theft reports, unpaid bills and locks.'}),noIm,gHost]);
  function dead(){return noIm.querySelector('input').checked}
  noIm.querySelector('input').onchange=function(){gHost.hidden=dead()};
  function kind(){var b=V(brand),t=(b+' '+A().model).toLowerCase();return /iphone/.test(t)?'iphone':/galaxy|samsung/.test(t)?'galaxy':'android'}
@@ -143,10 +142,10 @@ function mount(host){
   function wipe(){if(dead()||gState.release!=='later')return[E('p',{cls:'note',text:'Take out the SIM card before you hand the phone over.'})];
    var url=new URL('phones.html?guide='+gKind,location.href).href;
    return[E('h3',{text:'Last step: the factory reset'}),E('p',{cls:'note',text:'Take out the SIM card and do this right before you hand the phone over. Erasing the phone closes this page on it, so open these steps on another device'+(CFG.demo?'.':':')}),CFG.demo?null:E('a',{href:url,text:url,style:'overflow-wrap:anywhere'}),WinkSuperG.guide({kind:gKind,from:'erase',veil:veil})].filter(Boolean)}
-  if(CFG.demo){done([E('h3',{text:'Preview only. Nothing was sent.'}),E('p',{cls:'note',text:'On the real site this goes to Gary:'}),E('div',{cls:'out',text:n}),E('p',{cls:'ph',text:'Placeholder: once the IMEI service is switched on, the check runs next. Gary gets PASS, FIX FIRST, NOT ELIGIBLE or NEEDS YOU, with the reason. No label goes out without a PASS.'})].concat(wipe()));return}
+  if(CFG.demo){done([E('h3',{text:'Preview only. Nothing was sent.'}),E('p',{cls:'note',text:'On the real site this goes to Gary:'}),E('div',{cls:'out',text:n}),E('p',{cls:'ph',text:'Placeholder: once the IMEI service is switched on, the check runs next. Gary gets PASS, FIX FIRST, NOT ELIGIBLE or NEEDS YOU, with the reason. No label goes out without a PASS.'})].concat(wipe()));WinkSuperG.signature('close','Preview only. Nothing was sent.');return}
   next.disabled=true;
   veil.run(fetch(CFG.endpoint,{method:'POST',body:new URLSearchParams(d)}).then(function(r){return r.text()}),'Sending').then(function(x){if(x.trim().indexOf('sent')!==0)throw 0;
-    done([E('h3',{text:'Sent to WiNK'}),E('p',{text:'Gary has your phone details and will reach you at '+V(em)+'.'})].concat(wipe()))})
+    done([E('h3',{text:'Sent to WiNK'}),E('p',{text:'Gary has your phone details and will reach you at '+V(em)+'.'})].concat(wipe()));WinkSuperG.signature('close','Sent to WiNK')})
    .catch(function(){done([E('h3',{text:'Send this by email'}),E('p',{text:'The form could not be reached. Send this to '+CFG.email+'.'}),E('div',{cls:'out',text:n}),E('a',{cls:'cta',style:'text-decoration:none',href:'mailto:'+CFG.email+'?subject='+encodeURIComponent(d.what)+'&body='+encodeURIComponent('Name: '+V(nm)+'\n'+n),text:'Open in email'})])})
    .then(function(){next.disabled=false})}
  show(0,true);

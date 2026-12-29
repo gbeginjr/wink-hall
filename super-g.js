@@ -1,13 +1,18 @@
 /* Super G verification: the emblem, the loading screen between steps, and the guide that walks a seller
    through Find My / Google removal and the factory reset, one drawn screen at a time.
-   The emblem is a PLACEHOLDER. Swap super-g.svg for Gary's own file (or set WINK_SUPERG.emblem).
+   The look comes from Gary's "Super G Smoke" ad: his logo (super-g.svg, redrawn from the ad), Super G in
+   costume (super-g-face.jpg, super-g-hero.mp4) and the WiNK opening and closing signatures.
    Steps follow Apple 109511 and its Find My guide, Google 17299872 and 4596836, Samsung ANS10002868. */
 (function(){
 'use strict';
-var CFG=Object.assign({emblem:'super-g.svg'},window.WINK_SUPERG||{});
-var CSS='.sg-veil{position:absolute;inset:-6px;z-index:5;padding-top:40px;background:rgba(10,7,5,.96);border-radius:12px}.sg-veil[hidden]{display:none}.sg-veil div{position:sticky;top:28vh;display:flex;flex-direction:column;align-items:center;gap:12px}'+
-'.sg-veil img{width:150px;filter:drop-shadow(0 0 26px rgba(255,179,107,.45));animation:sgp .9s ease-in-out infinite alternate}@keyframes sgp{from{transform:scale(.93)}to{transform:scale(1.05)}}.sg-veil p{margin:0;color:var(--cream);font-weight:700}'+
-'.sg{display:flex;flex-direction:column;gap:12px;border:1px solid var(--amber);border-radius:14px;padding:14px}.sg-top{display:flex;gap:12px;align-items:center}.sg-top img{width:64px;flex:none}.sg-top b{display:block;font-family:var(--display);font-size:21px;line-height:1.1}.sg-top span{font-size:13.5px;color:#cbbfac}'+
+var CFG=Object.assign({emblem:'super-g.svg',face:'super-g-face.jpg',open:'wink_open.mp4',openPoster:'poster_open.jpg',close:'wink_close.mp4',closePoster:'poster_close.jpg'},window.WINK_SUPERG||{});
+var CSS=':root{--sgr:conic-gradient(from -50deg,#ff2d37,#ffde32 14%,#28e15f 27%,#28ebd7 38%,#2378ff 50%,#8232ff 63%,#eb3ceb 76%,#ff328c 88%,#ff2d37)}'+
+'.wt .cta,.sg .cta{background:#b8141b;color:#fff6ea;border:0}.wt .cta:hover,.sg .cta:hover{background:#d11b23}.wt .cta.ghost,.sg .cta.ghost{background:none;color:var(--cream);border:1px solid var(--line)}.wt .cta.ghost:hover,.sg .cta.ghost:hover{border-color:var(--cream)}'+
+'.sig{position:fixed;inset:0;z-index:90;background:radial-gradient(70% 60% at 50% 50%,#2a1a12,#050302);overflow:hidden;transition:opacity .5s}.sig.gone{opacity:0;pointer-events:none}.sig video{position:absolute;left:50%;top:50%;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;transform:translate(-50%,-50%);object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}@media(max-aspect-ratio:9/16){.sig video{-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}}'+
+'.sig .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}.sig .bar p{margin:0 auto 0 0;font-weight:700;color:var(--cream);text-shadow:0 1px 8px #000}.sig .bar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(241,234,217,.45);background:rgba(10,7,5,.65);color:var(--cream);font:700 15px var(--body);cursor:pointer}.sig .bar p:empty+button{margin-left:auto}'+
+'.sg-veil{position:absolute;inset:-6px;z-index:5;padding-top:40px;background:radial-gradient(60% 260px at 50% 36vh,rgba(60,32,96,.5),transparent),rgba(8,6,10,.97);border-radius:12px}.sg-veil[hidden]{display:none}.sg-veil div{position:sticky;top:28vh;display:flex;flex-direction:column;align-items:center;gap:12px}'+
+'.sg-veil img{width:190px;filter:drop-shadow(0 0 30px rgba(150,80,255,.55));animation:sgp .9s ease-in-out infinite alternate}@keyframes sgp{from{transform:scale(.93)}to{transform:scale(1.05)}}.sg-veil p{margin:0;color:var(--cream);font-weight:700}'+
+'.sg{display:flex;flex-direction:column;gap:12px;border:2px solid transparent;border-radius:14px;padding:14px;background:linear-gradient(#0d0a10,#0d0a10) padding-box,var(--sgr) border-box}.sg-top{display:flex;gap:12px;align-items:center}.sg-top .sg-face{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid transparent;background:var(--sgr) border-box;object-fit:cover}.sg-top .sg-mark{width:58px;flex:none;margin-left:auto}.sg-top b{display:block;font-family:var(--display);font-size:21px;line-height:1.1}.sg-top span{font-size:13.5px;color:#cbbfac}'+
 '.sg-body{display:grid;grid-template-columns:212px minmax(0,1fr);gap:18px;align-items:start}#panel .sg-body,.sg.one .sg-body{grid-template-columns:minmax(0,1fr)}@media(max-width:600px){.sg-body{grid-template-columns:minmax(0,1fr)}.sg-body>.sg-ph{min-height:200px}}.sg h4{font-size:19px;line-height:1.25;margin:0 0 6px;outline:none}.sg p{margin:0 0 8px}'+
 '.sg details{font-size:14.5px;color:#d5c9b6}.sg summary{cursor:pointer;min-height:32px;color:var(--amber)}.sg-acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}.sg-acts .cta{align-self:stretch;text-align:center}'+
 '.sg-ph{width:206px;margin:0 auto;border:7px solid #2b241f;border-radius:26px;background:#eeeef0;color:#1b1b1d;font:13px/1.3 system-ui,sans-serif;min-height:300px;padding:14px 9px;box-shadow:0 10px 30px #000;display:flex;flex-direction:column;gap:6px}.sg-ph .t{font-weight:700;font-size:16px;padding:0 4px 4px}'+
@@ -17,7 +22,16 @@ var CSS='.sg-veil{position:absolute;inset:-6px;z-index:5;padding-top:40px;backgr
 '.sg-ok{color:#a8dca9;font-weight:700}.sg-warn{color:#ffc2a3}@media(prefers-reduced-motion:reduce){.sg-veil img{animation:none}}';
 function E(t,a,k){var e=document.createElement(t);for(var x in a||{}){if(x==='text')e.textContent=a[x];else if(x==='cls')e.className=a[x];else e.setAttribute(x,a[x])}(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
 function css(){if(!document.getElementById('sg-css'))document.head.appendChild(E('style',{id:'sg-css',text:CSS}))}
-function emblem(){return E('img',{src:CFG.emblem,alt:'Super G',width:160,height:120,style:'height:auto'})}
+function emblem(c){return E('img',{src:CFG.emblem,alt:'Super G logo',cls:c||'',width:163,height:140,style:'height:auto'})}
+function face(){return E('img',{src:CFG.face,alt:'Super G',cls:'sg-face',width:76,height:76})}
+/* a WiNK signature over the whole screen. Resolves when it ends, is skipped or cannot play. Silent until asked */
+function signature(which,say){css();if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();
+ return new Promise(function(res){var last=document.activeElement,t,done=false,v=E('video',{playsinline:'',preload:'auto',poster:CFG[which+'Poster']}),snd=E('button',{type:'button',text:'Sound on'}),skip=E('button',{type:'button',text:'Skip'}),
+   box=E('div',{cls:'sig',role:'dialog','aria-modal':'true','aria-label':which==='open'?'WiNK opening signature':'WiNK closing signature'},[v,E('div',{cls:'bar'},[E('p',{role:'status',text:say||''}),snd,skip])]);
+  function end(){if(done)return;done=true;clearTimeout(t);v.pause();box.classList.add('gone');removeEventListener('keydown',key,true);setTimeout(function(){box.remove()},520);if(last&&last.focus)last.focus({preventScroll:true});res()}
+  function key(e){if(e.key==='Escape'){e.stopPropagation();end()}else if(e.key==='Tab'){e.preventDefault();(document.activeElement===skip?snd:skip).focus()}}
+  v.muted=true;snd.onclick=function(){v.muted=!v.muted;snd.textContent=v.muted?'Sound on':'Sound off'};skip.onclick=end;v.onended=v.onerror=end;addEventListener('keydown',key,true);
+  document.body.appendChild(box);v.src=CFG[which];skip.focus({preventScroll:true});var p=v.play();if(p&&p.catch)p.catch(end);t=setTimeout(function(){if(v.currentTime<.1)end();else t=setTimeout(end,14000)},4000)})}
 /* the loading screen. run() shows it for at least a moment, or until a promise settles */
 function veil(host){css();host.style.position='relative';var p=E('p',{text:'Loading'}),v=E('div',{cls:'sg-veil',role:'status'},[E('div',{},[emblem(),p])]);v.hidden=true;host.appendChild(v);
  return{run:function(wait,text){p.textContent=text||'Loading';v.hidden=false;return Promise.all([wait,new Promise(function(r){setTimeout(r,650)})]).then(function(x){v.hidden=true;return x[0]},function(e){v.hidden=true;throw e})}}}
@@ -76,7 +90,7 @@ function guide(o){css();
      fix.appendChild(E('p',{cls:'sg-warn',text:i?'It is still locked, so it cannot be traded in yet. Enter the Apple Account password that was on it, or sign in at iCloud.com/find on another device and remove this iPhone from your account. Then restart it and look again.':'It is still locked, so it cannot be traded in yet. Sign in with the old Google account and finish setup. Then remove the account in Settings and reset the phone again.'}))}]),fix,
    E('p',{cls:'note',text:i?'Once setup keeps going with no old password, stop there and turn the iPhone off. Do not sign in again.':'Once you see Skip, stop there and turn the phone off. Do not sign in again.'}))}
  function draw(quiet){box.textContent='';var s=list[n],kids=[];
-  box.appendChild(E('div',{cls:'sg-top'},[emblem(),E('div',{},[E('b',{text:state.done?'All steps confirmed':s.part==='off'?(i?'Turn off Find My iPhone':'Remove your accounts'):'Factory reset'}),E('span',{text:state.done?'Super G verification':'Super G verification, step '+(n+1)+' of '+list.length})])]));
+  box.appendChild(E('div',{cls:'sg-top'},[face(),E('div',{},[E('b',{text:state.done?'All steps confirmed':s.part==='off'?(i?'Turn off Find My iPhone':'Remove your accounts'):'Factory reset'}),E('span',{text:state.done?'Super G verification':'Super G verification, step '+(n+1)+' of '+list.length})]),emblem('sg-mark')]));
   if(state.done){box.appendChild(E('p',{cls:'sg-ok',role:'status',text:state.release==='later'?'Part 1 is done. The factory reset comes last, right before you hand the phone over.':'The phone is ready. Gary checks it again in hand before paying.'}));box.appendChild(btn('Go through it again',function(){state.done=false;go(0)},true));if(!quiet)box.scrollIntoView({block:'nearest'});return}
   if(s.gate){box.classList.add('one');({findmy:gateFindMy,accounts:gateAccounts,release:gateRelease})[s.gate](kids)}
   else{box.classList.remove('one');kids=[E('h4',{tabindex:'-1',text:s.h}),E('p',{text:s.p}),s.help?E('details',{},[E('summary',{text:s.help[0]}),E('p',{text:s.help[1]})]):null,btn('Done, next step',function(){go(n+1)})]}
@@ -86,5 +100,5 @@ function guide(o){css();
   if(!s.gate)box.appendChild(E('p',{cls:'note',text:'These are drawings. Your screen may look a little different.'}));
   if(!quiet){var h=box.querySelector('h4');if(h)h.focus({preventScroll:true});box.scrollIntoView({block:'nearest',behavior:'smooth'})}}
  draw(true);box.state=state;return box}
-window.WinkSuperG={guide:guide,veil:veil,emblem:emblem,cfg:CFG};
+window.WinkSuperG={guide:guide,veil:veil,emblem:emblem,signature:signature,cfg:CFG};
 })();
