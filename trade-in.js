@@ -10,6 +10,7 @@ var CFG=Object.assign({
  promise:false,  /* true once Gary approves the "$1 more, up to double" line and its terms */
  mailIn:false,   /* true once label sending is switched on; until then mail-in is a request Gary answers */
  liveCheck:false,/* true once the script may look up Find My during the guide (about 2 cents a look) */
+ blackCheck:false,/* true once the script may look up lost, stolen and blocked when the IMEI is typed (about 4 cents a look) */
  demo:false      /* preview only: marks placeholders, sends nothing */
 },window.WINK_TRADE||{});
 
@@ -78,15 +79,28 @@ function mount(host){
  var offerBox=E('div',{cls:'offer'}),p3=page('Your offer',[offerBox]);
  /* 4 get it ready */
  var im=inp('wt_imei','IMEI number (15 digits)',{inputmode:'numeric',autocomplete:'off',maxlength:20}),noIm=E('label',{cls:'pick'},[E('input',{type:'checkbox',id:'wt_noimei'}),E('span',{text:'The phone will not turn on, so I cannot do these steps.'})]);
- var gHost=E('div'),gKind='',gState={};
- var pr=page('Super G verification',[E('p',{cls:'note',text:'Super G walks you through getting the phone ready, one step at a time. Each part has to be confirmed before the next one opens.'}),im.l,E('p',{cls:'note',text:'Dial *#06# on the phone to see it. It is also in Settings under About. WiNK runs this number through a phone history service to check for theft reports, unpaid bills and locks.'}),noIm,gHost]);
+ var gHost=E('div'),gKind='',gState={},bl='',blFor='',blBox=E('p',{role:'status',hidden:true});
+ var pr=page('Super G verification',[E('p',{cls:'note',text:'Super G walks you through getting the phone ready, one step at a time. Each part has to be confirmed before the next one opens.'}),im.l,E('p',{cls:'note',text:'Dial *#06# on the phone to see it. It is also in Settings under About. WiNK runs this number through a phone history service to check for theft reports, unpaid bills and locks.'}),blBox,noIm,gHost]);
  function dead(){return noIm.querySelector('input').checked}
- noIm.querySelector('input').onchange=function(){gHost.hidden=dead()};
+ noIm.querySelector('input').onchange=function(){hideGuide()};
+ /* lost, stolen or blocked: asked once for each full IMEI. 'unknown' never blocks a seller, Gary's own check still runs */
+ var blOn=CFG.blackCheck||CFG.demo,TEST_STOP='356938035643809';
+ function hideGuide(){gHost.hidden=dead()||(blOn&&(bl==='stop'||bl==='wait'))}
+ function say(c,t){blBox.className=c;blBox.textContent=t;blBox.hidden=!t}
+ function askBlacklist(x){if(CFG.demo)return new Promise(function(r){setTimeout(function(){r(x===TEST_STOP?'stop':'clear')},900)});
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},25000);
+  return fetch(CFG.endpoint,{method:'POST',signal:ctl?ctl.signal:undefined,body:new URLSearchParams({type:'quote',kind:'blacklist',imei:x})}).then(function(r){return r.text()}).then(function(t){return(/^blacklist (clear|stop)$/.exec(t.trim())||[])[1]||'unknown'}).catch(function(){return'unknown'}).then(function(v){clearTimeout(tm);return v})}
+ function lookBlacklist(){if(!blOn)return;var x=imei();if(!imeiOk(x)){bl=blFor='';say('','');hideGuide();return}if(x===blFor)return;
+  blFor=x;bl='wait';err.hidden=true;say('note','Checking this IMEI for lost, stolen or blocked reports. This can take a few seconds.');hideGuide();
+  askBlacklist(x).then(function(v){if(blFor!==x)return;bl=v;hideGuide();var d=CFG.demo?' (Preview: pretend answer, no real lookup was made.)':'';
+   if(v==='stop')say('err',STOPPED+d);else if(v==='clear')say('note','No lost, stolen or blocked report was found on this IMEI. Gary checks it again before paying.'+d);
+   else say('note','The check could not get an answer right now. You can keep going. Gary checks the IMEI before paying.')})}
+ var STOPPED='This IMEI is on a blacklist for lost, stolen or blocked phones, so WiNK cannot buy this phone. Check that you typed the number correctly. If it is right and you think the report is a mistake, contact your carrier.';
  function kind(){var b=V(brand),t=(b+' '+A().model).toLowerCase();return /iphone/.test(t)?'iphone':/galaxy|samsung/.test(t)?'galaxy':'android'}
  function findMy(){if(!imeiOk(imei()))return Promise.resolve('unknown');return fetch(CFG.endpoint,{method:'POST',body:new URLSearchParams({type:'quote',kind:'findmy',imei:imei()})}).then(function(r){return r.text()}).then(function(x){return(/^findmy (on|off)$/.exec(x.trim())||[])[1]||'unknown'}).catch(function(){return'unknown'})}
  function drawGuide(){var k=kind();if(gKind===k)return;gKind=k;gState={};gHost.textContent='';gHost.appendChild(WinkSuperG.guide({kind:k,veil:veil,check:CFG.liveCheck&&!CFG.demo?findMy:null,change:function(x){gState=x;err.hidden=true}}))}
  gHost.addEventListener('click',function(){err.hidden=true});
- im.s.addEventListener('input',function(){if(gState.findmy==='verified'){gKind='';drawGuide()}});
+ im.s.addEventListener('input',function(){lookBlacklist();if(gState.findmy==='verified'){gKind='';drawGuide()}});
  function readyLine(){return dead()?'phone will not turn on, nothing confirmed':[gState.findmy&&'Find My: '+gState.findmy,gState.accounts&&'accounts: '+gState.accounts,'factory reset: '+(gState.release==='later'?'NOT DONE YET, seller will do it last':gState.release)].filter(Boolean).join('; ')}
  /* 5 hand over */
  var mail=radio('wt_how','Mail it in','Mail it in',CFG.mailIn?'WiNK emails you a prepaid shipping label.':'Gary replies with the next step and a shipping label.'),inPerson=radio('wt_how','In person','Meet Gary in person','Gary replies to set a time and place.');
@@ -116,6 +130,7 @@ function mount(host){
   if(step===0){if(!a.brand||!a.model||a.model===OTHER||!a.storage||!a.carrier)return'Fill in each box so the offer fits your phone.'}
   if(step===1){if(!a.condition)return'Pick the condition that fits best.';var bad=CHECKS.filter(function(c){return!form.querySelector('[data-check='+c[0]+']').checked});if(bad.length===CHECKS.length)return'Tick all three to get an offer.';if(bad.length)return bad.map(function(c){return c[2]}).join(' ')}
   if(step===3){if(dead()?imei()&&!imeiOk(imei()):!imeiOk(imei()))return'That IMEI does not look right. It is 15 digits. Dial *#06# on the phone to see it.';
+   if(blOn&&bl==='wait')return'Still checking the IMEI. Give it a few seconds.';if(blOn&&bl==='stop')return'WiNK cannot buy this phone. See the note under the IMEI number.';
    if(!dead()&&!gState.done)return'Finish the Super G steps first. Each one has to be confirmed.'}
   if(step===4){var h=rad('wt_how');if(!h)return'Choose mail or in person.';if(!V(nm))return'Add your name.';if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(V(em)))return'Add an email address so the offer can reach you.';
    if(h==='Mail it in'&&(!V(st)||!V(ci)||!/^[A-Za-z]{2}$/.test(V(sa))||!/^\d{5}(-\d{4})?$/.test(V(zp))))return'Add your full mailing address for the label.';if(!V(pay))return'Choose how you want to be paid.'}
