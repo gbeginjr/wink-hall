@@ -23,7 +23,7 @@ function start(cfg){
   '#cine .cam{position:absolute;inset:0;will-change:transform}#cine .stage{position:absolute;top:0;left:0;touch-action:none}'+
   '#cine .stage.glide{transition:transform .9s cubic-bezier(.22,.8,.24,1)}'+
   '#cine video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}'+
-  '#cine.drift .cam{animation:cdrift 16s ease-in-out infinite alternate}@keyframes cdrift{from{transform:scale(1)}to{transform:scale(1.045) translate(-.5%,-.4%)}}'+
+  '' +
   '#cine .smoke{position:absolute;inset:-20%;pointer-events:none;opacity:0;transition:opacity .8s;mix-blend-mode:screen;background:radial-gradient(40% 26% at 30% 74%,rgba(255,176,120,.13),transparent 70%),radial-gradient(46% 30% at 72% 62%,rgba(150,180,215,.09),transparent 70%)}'+
   '#cine.drift .smoke{opacity:1;animation:csmoke 19s ease-in-out infinite alternate}@keyframes csmoke{from{transform:translate(-7%,2%) scale(1)}to{transform:translate(8%,-3%) scale(1.15)}}'+
   '#cine .sweep{position:absolute;top:-10%;bottom:-10%;left:0;width:38%;pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(100deg,transparent,rgba(255,170,100,.24) 45%,rgba(255,225,190,.32) 52%,transparent)}'+
@@ -129,17 +129,17 @@ function start(cfg){
  function fx(e,k,o){if(calm||!animOn()||!e.animate)return Promise.resolve();return new Promise(function(r){var a=e.animate(k,o);a.onfinish=a.oncancel=r;setTimeout(r,(o.duration||0)+80)})}
  function snd(n,d){var a=W.__wink&&W.__wink.api;if(a&&a[n])a[n](d)}
  /* the landing: a small camera settle and a bar of stage light crossing the picture */
- function land(){fx(cam,[{transform:'scale(1.045)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.16,.9,.3,1)'});fx(sweep,[{transform:'translateX(-110%)',opacity:0},{opacity:1,offset:.35},{transform:'translateX(290%)',opacity:0}],{duration:620,easing:'ease-out'})}
+ function land(){fx(sweep,[{transform:'translateX(-110%)',opacity:0},{opacity:1,offset:.35},{transform:'translateX(290%)',opacity:0}],{duration:620,easing:'ease-out'})}
  /* the destination loop takes over from the held last frame as soon as it can play */
  var swapN=0;
  function settle(k){var id=++swapN,n=other();load(n,src(spots[k]),true,20000).then(function(ok){if(id!==swapN||cur!==k)return;if(ok)show(n,'');else if(spots[k].poster)box.style.backgroundImage='url('+spots[k].poster+')'})}
  function poster(k){if(spots[k].poster)box.style.background='#000 url('+spots[k].poster+') center/cover no-repeat'}
  /* a whip pan: used when there is no glide or the walk would take several */
  function cutTo(k){var id=++swapN,d=order.indexOf(k)<order.indexOf(cur)?-1:1,n=other();snd('whoosh',.55);
-  var out=fx(cam,[{transform:'none',filter:'blur(0)'},{transform:'translateX('+(-9*d)+'%) scale(1.22)',filter:'blur(14px)'}],{duration:190,easing:'ease-in',fill:'forwards'});
+  var out=fx(cam,[{transform:'none',filter:'blur(0)'},{transform:'translateX('+(-9*d)+'%) scale(1.06)',filter:'blur(14px)'}],{duration:190,easing:'ease-in',fill:'forwards'});
   return Promise.all([load(n,src(spots[k]),true,2500),out]).then(function(r){if(id!==swapN)return;if(r[0])show(n,'cut');else{poster(k);VS.forEach(function(x){x.style.opacity=0})}
    cur=k;focusPan(k,true);cam.getAnimations&&cam.getAnimations().forEach(function(a){if(a.playState==='finished')a.cancel()});
-   fx(cam,[{transform:'translateX('+(9*d)+'%) scale(1.22)',filter:'blur(14px)'},{transform:'none',filter:'blur(0)'}],{duration:300,easing:'cubic-bezier(.16,.9,.3,1)'});setSpot(k)})}
+   fx(cam,[{transform:'translateX('+(9*d)+'%) scale(1.06)',filter:'blur(14px)'},{transform:'none',filter:'blur(0)'}],{duration:300,easing:'cubic-bezier(.16,.9,.3,1)'});setSpot(k)})}
  function playMove(a,b,rate){var mv=moves[a+'>'+b],m=other();swapN++;var esc=new Promise(function(r){skipNow=function(){r(false)}});
   return Promise.race([load(m,src(mv),false,1500),esc]).then(function(ok){if(!ok||skipFlag){missed=!skipFlag;skipFlag=true;skipNow=null;try{m.pause()}catch(e){}return}
    m.playbackRate=rate;snd('whoosh',(m.duration||2)/rate*.8);focusPan(b);show(m,'quick');
@@ -183,7 +183,7 @@ function start(cfg){
   var x=z?(pan+(z.x+z.w/2)*SW/100):innerWidth/2,y=z?(SY+(z.y+z.h*.5)*SH/100):innerHeight/2;cam.style.transformOrigin=x+'px '+y+'px';
   if(z)setPan(innerWidth/2-SW*(z.x+z.w/2)/100,true);
   setTimeout(function(){og.apply(null,args)},calm||!animOn()?0:330);
-  fx(cam,[{transform:'scale(1)',filter:'blur(0)'},{transform:'scale(2.5)',filter:'blur(3px)'}],{duration:620,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}).then(function(){setTimeout(function(){busy=false;moving(false);cam.style.transformOrigin='';if(cam.getAnimations)cam.getAnimations().forEach(function(a){if(a.playState==='finished')a.cancel()})},260)})}
+  fx(cam,[{transform:'scale(1)',filter:'blur(0)'},{transform:'scale(1.18)',filter:'blur(3px)'}],{duration:620,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}).then(function(){setTimeout(function(){busy=false;moving(false);cam.style.transformOrigin='';if(cam.getAnimations)cam.getAnimations().forEach(function(a){if(a.playState==='finished')a.cancel()})},260)})}
  function act(z,e){var api=W.__wink&&W.__wink.api;var g=z.go;
   if(spots[g]){goSpot(g);return}
   if(/^wall:/.test(g)){showPicker(g.slice(5),z.label,e);return}
@@ -225,7 +225,7 @@ function start(cfg){
    goSpot(d.k).then(function(){setTimeout(function(){if(!busy&&cur===d.k)enterDoor(k,d.z,og,args)},260)})};
   a.goBar=function(){closeDir();var sp=spotFor('bar');if(!sp)return ob.apply(null,arguments);if(box.classList.contains('off')){a.leave();setTimeout(function(){a.goBar()},380);return}if(cur===sp)arrive(sp);else goSpot(sp)};
   a.home=function(){closeDir();if(box.classList.contains('off')){a.leave();setTimeout(a.home,380);return}goSpot(hubK||order[0])};
-  var ol=a.leave;a.leave=function(){if(!box.classList.contains('off')&&panelOpen){var up=null;for(var m in moves){var s=m.split('>');if(s[0]===cur&&(!up||s[1]!==hubK))up=s[1]}goSpot(up||hubK||order[0]);return}ol.apply(null,arguments)};
+  var ol=a.leave;a.leave=function(){if(!box.classList.contains('off')&&panelOpen){var up=spots[cur].back||null;if(!up)for(var m in moves){var s=m.split('>');if(s[0]===cur&&(!up||s[1]!==hubK))up=s[1]}goSpot(up||hubK||order[0]);return}ol.apply(null,arguments)};
   a.cineSync=syncRoom;layoutHS();buildDir()},50);
  /* the directory: every door in the building, one tap away, grouped by where it is */
  var dir=el('div',null,box.parentNode);dir.id='dir';dir.setAttribute('role','dialog');dir.setAttribute('aria-modal','true');dir.setAttribute('aria-label','Where do you want to go?');
